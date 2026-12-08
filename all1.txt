@@ -1,0 +1,65 @@
+
+cd E:\cartoon
+
+docker --version
+
+docker build -t nau .
+
+docker images
+
+docker run -d -p 5000:5000 --name nau-container nau
+
+docker ps
+
+docker login
+
+docker tag nau:latest ketan5212/nau:tag
+
+docker push ketan5212/nau:tag
+
+docker pull ketan5212/nau:tag
+
+docker images
+
+docker stop ait-container
+
+docker rm ait-container
+
+docker run -d -p 5000:5000 --name ait-new ketan5212/ait:tag
+
+docker ps
+
+
+
+
+
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir flask
+
+COPY prince.py .
+
+EXPOSE 5000
+
+CMD ["python", "prince.py"]
+
+
+
+
+
+
+
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello! Docker Practical Application is Running Successfully."
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
